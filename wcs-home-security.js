@@ -66,10 +66,10 @@ class WcsHomeSecurityStrategy extends HTMLElement {
       if (entity?.hidden || entity?.entity_category) continue;
       const labels = entity?.labels ?? [];
 
-      if (id.startsWith('camera.') && !labels.includes('wcs_hide_from_home_security_cameras')) {
+      if (id.startsWith('camera.') && !labels.includes('wcs_home_security_cameras_hide')) {
         cameras.push(id);
       }
-      if (id.startsWith('lock.') && !labels.includes('wcs_hide_from_home_security_locks')) {
+      if (id.startsWith('lock.') && !labels.includes('wcs_home_security_locks_hide')) {
         const device = hass.devices?.[entity?.device_id];
         const area = hass.areas?.[entity?.area_id ?? device?.area_id];
         const floor = hass.floors?.[area?.floor_id];
@@ -112,6 +112,6 @@ customElements.define('wcs-camera-grid', WcsCameraGrid);
 customElements.define('ll-strategy-dashboard-wcs-home-security', WcsHomeSecurityStrategy);
 window.customStrategies ??= [];
 window.customStrategies.push({
-  type: 'wcs-home-security', strategyType: 'dashboard', name: 'WCS Home Security',
+  type: 'wcs-home-security', strategyType: 'dashboard', name: 'Home Security',
   description: 'Discover locks and camera previews automatically.',
 });

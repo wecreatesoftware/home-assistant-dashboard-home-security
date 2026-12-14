@@ -5,8 +5,8 @@ A Home Assistant dashboard by **We Create Software**. Lock tiles are grouped by 
 ## Install the test release
 
 1. Download the GitLab test release archive and extract it. Copy `wcs-home-security.js` and `wcs-home-security.css` into the same `/config/www/wcs-home-security/` directory. Restart Home Assistant if you just created `www` for the first time.
-2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.1.0` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
-3. Refresh the browser. Go to **Settings → Dashboards → Add dashboard** and select **WCS Home Security** under **Community dashboards**. If the picker is unavailable, create a blank dashboard and paste `dashboard.yaml` into its Raw configuration editor.
+2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.1.1` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
+3. Refresh the browser. Go to **Settings → Dashboards → Add dashboard** and select **Home Security** under **Community dashboards**. If the picker is unavailable, create a blank dashboard titled **Home Security** and paste `dashboard.yaml` into its Raw configuration editor.
 
 Open or reload the dashboard after adding or removing devices. It discovers entities again without requiring labels or device names. If an integration exposes multiple visible feeds per camera, each eligible feed gets a preview.
 
@@ -14,14 +14,16 @@ Open or reload the dashboard after adding or removing devices. It discovers enti
 
 Create these labels under **Settings → Areas, labels & zones → Labels** and apply them to individual entities. Remove a label to show the entity again.
 
+WCS dashboards use `wcs-<dashboard-slug>-<section-slug>-<action>`. `hide` is the action used to exclude an entity from that section. If you tried v0.1.0, rename the old labels if Home Assistant also updates their IDs, or create and apply the new labels below.
+
 | Label name | Label ID expected by the strategy |
 | --- | --- |
-| `wcs-hide-from-home-security-locks` | `wcs_hide_from_home_security_locks` |
-| `wcs-hide-from-home-security-cameras` | `wcs_hide_from_home_security_cameras` |
+| `wcs-home-security-locks-hide` | `wcs_home_security_locks_hide` |
+| `wcs-home-security-cameras-hide` | `wcs_home_security_cameras_hide` |
 
 ## Compare builds and share feedback
 
-Keep the stock Security dashboard and add WCS Home Security alongside it. For another test release, replace both resource files and change the JavaScript resource's version query to the release version. Refresh the browser. Report feedback in GitLab Issues with your Home Assistant version, dashboard release, and expected behavior. Redact private details from screenshots. Code suggestions can go through a GitLab merge request.
+Keep the stock Security dashboard and add **Home Security** alongside it. For another test release, replace both resource files and change the JavaScript resource's version query to the release version. Refresh the browser. Report feedback in GitLab Issues with your Home Assistant version, dashboard release, and expected behavior. Redact private details from screenshots. Code suggestions can go through a GitLab merge request.
 
 ## Source files
 
