@@ -8,3 +8,47 @@
   min-width: 0;
   --ha-card-border-radius: var(--wcs-camera-radius, 16px);
 }
+
+.door-tile {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+  min-block-size: 54px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--primary-text-color);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.door-tile:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+}
+
+.door-tile ha-state-icon {
+  flex: none;
+  color: var(--secondary-text-color);
+}
+
+.door-tile-text {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.door-tile-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.door-tile-status { color: var(--secondary-text-color); }
+.door-tile-status[data-tone='closed'] { color: var(--wcs-door-closed-color, var(--success-color, #2e7d32)); }
+.door-tile-status[data-tone='open'] { color: var(--wcs-door-open-color, var(--error-color, #c62828)); }
+.door-tile-status[data-tone='moving'] { color: var(--wcs-door-moving-color, var(--warning-color, #9c5b00)); }

@@ -1,6 +1,73 @@
-const pictureGridStyles = new URL('./wcs-home-security.css', import.meta.url);
+const dashboardStyles = new URL('./wcs-home-security.css', import.meta.url);
+dashboardStyles.search = new URL(import.meta.url).search;
 const doorSensorClasses = new Set(['door', 'garage_door', 'opening']);
 const doorCoverClasses = new Set(['door', 'garage']);
+const doorStatus = new Map([
+  ['on', ['Open', 'open']], ['open', ['Open', 'open']],
+  ['off', ['Closed', 'closed']], ['closed', ['Closed', 'closed']],
+  ['opening', ['Opening', 'moving']], ['closing', ['Closing', 'moving']],
+  ['unavailable', ['Unavailable', 'neutral']],
+]);
+
+class WcsDoorTile extends HTMLElement {
+  #hass;
+  #entityId;
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = dashboardStyles.href;
+    const card = document.createElement('ha-card');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'door-tile';
+    button.addEventListener('click', () => {
+      this.dispatchEvent(new CustomEvent('hass-more-info', {
+        detail: { entityId: this.#entityId }, bubbles: true, composed: true,
+      }));
+    });
+    this.icon = document.createElement('ha-state-icon');
+    this.icon.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span');
+    text.className = 'door-tile-text';
+    this.name = document.createElement('span');
+    this.name.className = 'door-tile-name';
+    this.status = document.createElement('span');
+    this.status.className = 'door-tile-status';
+    text.append(this.name, this.status);
+    button.append(this.icon, text);
+    card.append(button);
+    this.shadowRoot.append(stylesheet, card);
+  }
+
+  setConfig(config) {
+    if (!config.entity) throw new Error('A door entity is required.');
+    this.#entityId = config.entity;
+    this.#render();
+  }
+
+  set hass(hass) {
+    this.#hass = hass;
+    this.#render();
+  }
+
+  getGridOptions() {
+    return { columns: 6, rows: 1 };
+  }
+
+  #render() {
+    if (!this.#entityId) return;
+    const entity = this.#hass?.states[this.#entityId];
+    const [fallback, tone] = doorStatus.get(entity?.state) ?? ['Unknown', 'neutral'];
+    this.name.textContent = entity?.attributes.friendly_name || this.#entityId;
+    this.status.textContent = entity ? this.#hass.formatEntityState?.(entity) || fallback : fallback;
+    this.status.dataset.tone = tone;
+    this.icon.hass = this.#hass;
+    this.icon.stateObj = entity;
+  }
+}
 
 class WcsCameraGrid extends HTMLElement {
   #hass;
@@ -12,7 +79,7 @@ class WcsCameraGrid extends HTMLElement {
     this.attachShadow({ mode: 'open' });
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = pictureGridStyles.href;
+    stylesheet.href = dashboardStyles.href;
     this.grid = document.createElement('div');
     this.grid.className = 'camera-grid';
     this.shadowRoot.append(stylesheet, this.grid);
@@ -95,8 +162,7 @@ class WcsHomeSecurityStrategy extends HTMLElement {
       const operatesDoor = id.startsWith('cover.') && doorCoverClasses.has(deviceClass);
       if ((reportsDoor || operatesDoor) && !labels.includes('wcs_home_security_doors_hide')) {
         doors.push({
-          type: 'tile', entity: id, grid_options: { columns: 6 },
-          tap_action: { action: 'more-info' }, icon_tap_action: { action: 'more-info' },
+          type: 'custom:wcs-door-tile', entity: id,
         });
       }
       if (id.startsWith('lock.') && !labels.includes('wcs_home_security_locks_hide')) {
@@ -145,6 +211,7 @@ class WcsHomeSecurityStrategy extends HTMLElement {
 }
 
 customElements.define('wcs-camera-grid', WcsCameraGrid);
+customElements.define('wcs-door-tile', WcsDoorTile);
 customElements.define('ll-strategy-dashboard-wcs-home-security', WcsHomeSecurityStrategy);
 window.customStrategies ??= [];
 window.customStrategies.push({
