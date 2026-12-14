@@ -1,0 +1,30 @@
+# WCS Home Security
+
+A Home Assistant dashboard by **We Create Software**. Lock tiles are grouped by floor. Camera previews use Home Assistant Picture Entity cards in a responsive grid. The dashboard discovers entities by the `lock.` and `camera.` domains and skips hidden, configuration, and diagnostic entities.
+
+## Install the test release
+
+1. Download the GitLab test release archive and extract it. Copy `wcs-home-security.js` and `wcs-home-security.css` into the same `/config/www/wcs-home-security/` directory. Restart Home Assistant if you just created `www` for the first time.
+2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.1.0` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
+3. Refresh the browser. Go to **Settings → Dashboards → Add dashboard** and select **WCS Home Security** under **Community dashboards**. If the picker is unavailable, create a blank dashboard and paste `dashboard.yaml` into its Raw configuration editor.
+
+Open or reload the dashboard after adding or removing devices. It discovers entities again without requiring labels or device names. If an integration exposes multiple visible feeds per camera, each eligible feed gets a preview.
+
+## Optional exclusions
+
+Create these labels under **Settings → Areas, labels & zones → Labels** and apply them to individual entities. Remove a label to show the entity again.
+
+| Label name | Label ID expected by the strategy |
+| --- | --- |
+| `wcs-hide-from-home-security-locks` | `wcs_hide_from_home_security_locks` |
+| `wcs-hide-from-home-security-cameras` | `wcs_hide_from_home_security_cameras` |
+
+## Compare builds and share feedback
+
+Keep the stock Security dashboard and add WCS Home Security alongside it. For another test release, replace both resource files and change the JavaScript resource's version query to the release version. Refresh the browser. Report feedback in GitLab Issues with your Home Assistant version, dashboard release, and expected behavior. Redact private details from screenshots. Code suggestions can go through a GitLab merge request.
+
+## Source files
+
+- `wcs-home-security.js` generates the dashboard and supplies its camera grid card.
+- `wcs-home-security.css` controls the camera layout and exposes `--wcs-camera-gap` and `--wcs-camera-radius` for themes.
+- `dashboard.yaml` is the optional dashboard setup for the raw YAML editor.

@@ -1,0 +1,10 @@
+.camera-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--wcs-camera-gap, 12px);
+}
+
+.camera-grid > * {
+  min-width: 0;
+  --ha-card-border-radius: var(--wcs-camera-radius, 16px);
+}
