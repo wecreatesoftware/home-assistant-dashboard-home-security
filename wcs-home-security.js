@@ -63,6 +63,7 @@ class WcsHomeSecurityStrategy extends HTMLElement {
 
   static async generate(config, hass) {
     const hiddenSections = new Set(Array.isArray(config?.hide_sections) ? config.hide_sections : []);
+    const hideEmptySections = config?.hide_empty_sections === true;
     const automations = [];
     const locksByFloor = new Map();
     const doors = [];
@@ -117,15 +118,18 @@ class WcsHomeSecurityStrategy extends HTMLElement {
       ...cards,
     ]);
 
-    const sections = {
-      automations: this.section('Automations', automations, 'Add the `wcs-home-security-automations-show` label to an automation to show it here.'),
-      locks: this.section('Locks', locks, 'No locks found.'),
-      doors: this.section('Doors & Garage', doors, 'No door or garage entities found.'),
-      cameras: this.section('Cameras', cameras.length ? [{ type: 'custom:wcs-camera-grid', entities: cameras }] : [], 'No cameras found.'),
-    };
+    const cameraCards = cameras.length ? [{ type: 'custom:wcs-camera-grid', entities: cameras }] : [];
+    const sections = [
+      ['automations', 'Automations', automations, 'Add the `wcs-home-security-automations-show` label to an automation to show it here.'],
+      ['locks', 'Locks', locks, 'No locks found.'],
+      ['doors', 'Doors & Garage', doors, 'No door or garage entities found.'],
+      ['cameras', 'Cameras', cameraCards, 'No cameras found.'],
+    ];
     return { views: [{
       title: 'Security Monitor', path: 'overview', type: 'sections', max_columns: 4,
-      sections: Object.entries(sections).filter(([key]) => !hiddenSections.has(key)).map(([, section]) => section),
+      sections: sections
+        .filter(([key, , cards]) => !hiddenSections.has(key) && (!hideEmptySections || cards.length > 0))
+        .map(([, title, cards, emptyMessage]) => this.section(title, cards, emptyMessage)),
     }] };
   }
 
