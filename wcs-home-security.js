@@ -89,7 +89,7 @@ class WcsHomeSecurityStrategy extends HTMLElement {
     ]);
 
     return { views: [{
-      title: 'Home Security', path: 'overview', type: 'sections', max_columns: 4,
+      title: 'Security Monitor', path: 'overview', type: 'sections', max_columns: 4,
       sections: [
         this.section('Locks', locks, 'No locks found.'),
         this.section('Cameras', cameras.length ? [{ type: 'custom:wcs-camera-grid', entities: cameras }] : [], 'No cameras found.'),
@@ -112,6 +112,6 @@ customElements.define('wcs-camera-grid', WcsCameraGrid);
 customElements.define('ll-strategy-dashboard-wcs-home-security', WcsHomeSecurityStrategy);
 window.customStrategies ??= [];
 window.customStrategies.push({
-  type: 'wcs-home-security', strategyType: 'dashboard', name: 'Home Security',
+  type: 'wcs-home-security', strategyType: 'dashboard', name: 'Security Monitor',
   description: 'Discover locks and camera previews automatically.',
 });

@@ -1,12 +1,12 @@
 # WCS Home Security
 
-A Home Assistant dashboard by **We Create Software**. Lock tiles are grouped by floor. Camera previews use Home Assistant Picture Entity cards in a responsive grid. The dashboard discovers entities by the `lock.` and `camera.` domains and skips hidden, configuration, and diagnostic entities.
+A Home Assistant dashboard by **We Create Software**. The package is **WCS Home Security** and the dashboard is displayed as **Security Monitor**. Lock tiles are grouped by floor. Camera previews use Home Assistant Picture Entity cards in a responsive grid. The dashboard discovers entities by the `lock.` and `camera.` domains and skips hidden, configuration, and diagnostic entities.
 
 ## Install the test release
 
 1. Download the GitLab test release archive and extract it. Copy `wcs-home-security.js` and `wcs-home-security.css` into the same `/config/www/wcs-home-security/` directory. Restart Home Assistant if you just created `www` for the first time.
-2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.1.1` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
-3. Refresh the browser. Go to **Settings → Dashboards → Add dashboard** and select **Home Security** under **Community dashboards**. If the picker is unavailable, create a blank dashboard titled **Home Security** and paste `dashboard.yaml` into its Raw configuration editor.
+2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.1.2` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
+3. Refresh the browser. Go to **Settings → Dashboards → Add dashboard** and select **Security Monitor** under **Community dashboards**. Use **Security Monitor** as the dashboard title. If the picker is unavailable, create a blank dashboard with that title and paste `dashboard.yaml` into its Raw configuration editor. For an existing installation, edit its title under **Settings → Dashboards** to update the sidebar entry.
 
 Open or reload the dashboard after adding or removing devices. It discovers entities again without requiring labels or device names. If an integration exposes multiple visible feeds per camera, each eligible feed gets a preview.
 
@@ -23,7 +23,7 @@ WCS dashboards use `wcs-<dashboard-slug>-<section-slug>-<action>`. `hide` is the
 
 ## Compare builds and share feedback
 
-Keep the stock Security dashboard and add **Home Security** alongside it. For another test release, replace both resource files and change the JavaScript resource's version query to the release version. Refresh the browser. Report feedback in GitLab Issues with your Home Assistant version, dashboard release, and expected behavior. Redact private details from screenshots. Code suggestions can go through a GitLab merge request.
+Keep the stock Security dashboard and add **Security Monitor** alongside it. For another test release, replace both resource files and change the JavaScript resource's version query to the release version. Refresh the browser. Report feedback in GitLab Issues with your Home Assistant version, dashboard release, and expected behavior. Redact private details from screenshots. Code suggestions can go through a GitLab merge request.
 
 ## Source files
 
