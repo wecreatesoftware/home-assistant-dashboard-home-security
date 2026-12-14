@@ -20,49 +20,7 @@ const styles = `
   block-size: 16px;
 }
 
-.door-tile {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  inline-size: 100%;
-  min-block-size: 54px;
-  padding: 8px 12px;
-  border: 0;
-  border-radius: inherit;
-  background: transparent;
-  color: var(--primary-text-color);
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-}
-
-.door-tile:focus-visible {
-  outline: 2px solid var(--primary-color);
-  outline-offset: -2px;
-}
-
-.door-tile ha-state-icon {
-  flex: none;
-  color: var(--secondary-text-color);
-}
-
-.door-tile-text {
-  display: grid;
-  min-inline-size: 0;
-}
-
-.door-tile-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 500;
-}
-
-.door-tile-status { color: var(--secondary-text-color); }
-.door-tile ha-state-icon[data-tone='closed'] { color: var(--wcs-door-closed-color, var(--success-color, #2e7d32)); }
-.door-tile ha-state-icon[data-tone='open'] { color: var(--wcs-door-open-color, var(--error-color, #c62828)); }
-.door-tile ha-state-icon[data-tone='moving'] { color: var(--wcs-door-moving-color, var(--warning-color, #9c5b00)); }
+.door-tile { cursor: pointer; }
 `;
 const sectionDefaults = {
   automations: {
@@ -107,6 +65,11 @@ const lockTones = new Map([
   ['unlocked', 'var(--wcs-lock-unlocked-color, var(--error-color, #c62828))'],
   ['jammed', 'var(--wcs-lock-jammed-color, var(--warning-color))'],
 ]);
+const doorTones = new Map([
+  ['closed', 'var(--wcs-door-closed-color, var(--success-color, #2e7d32))'],
+  ['open', 'var(--wcs-door-open-color, var(--error-color, #c62828))'],
+  ['moving', 'var(--wcs-door-moving-color, var(--warning-color, #9c5b00))'],
+]);
 const alertBadgeColors = new Map([
   ['unknown', 'var(--wcs-status-unknown-color, var(--error-color, #db4437))'],
   ['unavailable', 'var(--wcs-status-unavailable-color, var(--orange-color, #ff9800))'],
@@ -126,27 +89,30 @@ class WcsDoorTile extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: 'open' });
-    const card = document.createElement('ha-card');
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'door-tile';
-    button.addEventListener('click', () => {
+    this.card = document.createElement('ha-card');
+    this.card.className = 'door-tile';
+    const container = document.createElement('ha-tile-container');
+    this.icon = document.createElement('ha-tile-icon');
+    this.icon.setAttribute('slot', 'icon');
+    this.stateIcon = document.createElement('ha-state-icon');
+    this.stateIcon.setAttribute('slot', 'icon');
+    this.icon.append(this.stateIcon);
+    const info = document.createElement('ha-tile-info');
+    info.setAttribute('slot', 'info');
+    this.name = document.createElement('span');
+    this.name.slot = 'primary';
+    this.name.className = 'primary';
+    this.status = document.createElement('span');
+    this.status.slot = 'secondary';
+    info.append(this.name, this.status);
+    container.append(this.icon, info);
+    this.card.append(container);
+    this.shadowRoot.append(createStyles(), this.card);
+    this.card.addEventListener('click', () => {
       this.dispatchEvent(new CustomEvent('hass-more-info', {
         detail: { entityId: this.#entityId }, bubbles: true, composed: true,
       }));
     });
-    this.icon = document.createElement('ha-state-icon');
-    this.icon.setAttribute('aria-hidden', 'true');
-    const text = document.createElement('span');
-    text.className = 'door-tile-text';
-    this.name = document.createElement('span');
-    this.name.className = 'door-tile-name';
-    this.status = document.createElement('span');
-    this.status.className = 'door-tile-status';
-    text.append(this.name, this.status);
-    button.append(this.icon, text);
-    card.append(button);
-    this.shadowRoot.append(createStyles(), card);
   }
 
   setConfig(config) {
@@ -174,9 +140,11 @@ class WcsDoorTile extends HTMLElement {
     this.name.textContent = (this.#nameSource === 'device_name' && deviceName)
       || entity?.attributes.friendly_name || this.#entityId;
     this.status.textContent = entity ? this.#hass.formatEntityState?.(entity) || fallback : fallback;
-    this.icon.dataset.tone = tone;
-    this.icon.hass = this.#hass;
-    this.icon.stateObj = entity;
+    this.stateIcon.hass = this.#hass;
+    this.stateIcon.stateObj = entity;
+    this.icon.dataset.domain = this.#entityId.split('.')[0];
+    this.icon.dataset.state = entity?.state ?? 'unavailable';
+    this.icon.style.setProperty('--tile-icon-color', doorTones.get(tone) ?? '');
   }
 }
 
