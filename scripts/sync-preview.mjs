@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,7 +37,6 @@ const replacements = [
   ["type: 'wcs-home-security'", "type: 'wcs-home-security-preview'"],
   ["name: 'WCS Home Security'", "name: 'WCS Home Security Preview'"],
   ["title: 'Security Monitor'", "title: 'Security Monitor Preview'"],
-  ["'./wcs-home-security.css'", "'./wcs-home-security-preview.css'"],
 ];
 
 const loader = `const versionUrl = new URL('./version.json', import.meta.url);
@@ -49,7 +48,7 @@ moduleUrl.searchParams.set('v', build);
 await import(moduleUrl.href);
 `;
 
-const files = ['preview-module.js', 'wcs-home-security-preview.css', 'preview.js', 'version.json'];
+const files = ['preview-module.js', 'preview.js', 'version.json'];
 const stage = mkdtempSync(join(tmpdir(), 'wcs-ha-preview-'));
 
 try {
@@ -57,7 +56,6 @@ try {
   let source = readFileSync(join(repo, 'wcs-home-security.js'), 'utf8');
   for (const [from, to] of replacements) source = source.split(from).join(to);
   writeFileSync(join(stage, 'preview-module.js'), source);
-  copyFileSync(join(repo, 'wcs-home-security.css'), join(stage, 'wcs-home-security-preview.css'));
   writeFileSync(join(stage, 'preview.js'), loader);
   writeFileSync(join(stage, 'version.json'), JSON.stringify({ build: String(build) }));
 
@@ -75,7 +73,7 @@ fi
 root=/config/www/wcs-home-security-preview
 mkdir -p "$root"
 stage=$(mktemp -d "$root/.incoming.XXXXXX")
-trap 'rm -f "$stage/preview-module.js" "$stage/wcs-home-security-preview.css" "$stage/preview.js" "$stage/version.json"; rmdir "$stage"' EXIT
+trap 'rm -f "$stage/preview-module.js" "$stage/preview.js" "$stage/version.json"; rmdir "$stage"' EXIT
 base64 -d <<'WCS_PREVIEW_ARCHIVE' | tar -xzf - -C "$stage"
 ${payload}
 WCS_PREVIEW_ARCHIVE

@@ -1,5 +1,69 @@
-const dashboardStyles = new URL('./wcs-home-security.css', import.meta.url);
-dashboardStyles.search = new URL(import.meta.url).search;
+const styles = `
+.camera-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--wcs-camera-gap, 12px);
+}
+
+.camera-grid > * {
+  min-width: 0;
+  --ha-card-border-radius: var(--wcs-camera-radius, 16px);
+}
+
+.status-tile { cursor: pointer; }
+
+.status-tile ha-tile-badge {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-end: 3px;
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.door-tile {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+  min-block-size: 54px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--primary-text-color);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.door-tile:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+}
+
+.door-tile ha-state-icon {
+  flex: none;
+  color: var(--secondary-text-color);
+}
+
+.door-tile-text {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.door-tile-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.door-tile-status { color: var(--secondary-text-color); }
+.door-tile ha-state-icon[data-tone='closed'] { color: var(--wcs-door-closed-color, var(--success-color, #2e7d32)); }
+.door-tile ha-state-icon[data-tone='open'] { color: var(--wcs-door-open-color, var(--error-color, #c62828)); }
+.door-tile ha-state-icon[data-tone='moving'] { color: var(--wcs-door-moving-color, var(--warning-color, #9c5b00)); }
+`;
 const sectionDefaults = {
   automations: {
     title: 'Automations',
@@ -48,6 +112,11 @@ const alertBadgeColors = new Map([
   ['unavailable', 'var(--wcs-status-unavailable-color, var(--orange-color, #ff9800))'],
 ]);
 const alertIconPath = 'M10 3H14V14H10V3M10 21V17H14V21H10Z';
+const createStyles = () => {
+  const style = document.createElement('style');
+  style.textContent = styles;
+  return style;
+};
 
 class WcsDoorTile extends HTMLElement {
   #hass;
@@ -57,9 +126,6 @@ class WcsDoorTile extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: 'open' });
-    const stylesheet = document.createElement('link');
-    stylesheet.rel = 'stylesheet';
-    stylesheet.href = dashboardStyles.href;
     const card = document.createElement('ha-card');
     const button = document.createElement('button');
     button.type = 'button';
@@ -80,7 +146,7 @@ class WcsDoorTile extends HTMLElement {
     text.append(this.name, this.status);
     button.append(this.icon, text);
     card.append(button);
-    this.shadowRoot.append(stylesheet, card);
+    this.shadowRoot.append(createStyles(), card);
   }
 
   setConfig(config) {
@@ -121,9 +187,6 @@ class WcsStatusTile extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: 'open' });
-    const stylesheet = document.createElement('link');
-    stylesheet.rel = 'stylesheet';
-    stylesheet.href = dashboardStyles.href;
     this.card = document.createElement('ha-card');
     this.card.className = 'status-tile';
     const container = document.createElement('ha-tile-container');
@@ -147,7 +210,7 @@ class WcsStatusTile extends HTMLElement {
     info.append(this.name, this.status);
     container.append(this.icon, info);
     this.card.append(container);
-    this.shadowRoot.append(stylesheet, this.card);
+    this.shadowRoot.append(createStyles(), this.card);
     this.card.addEventListener('click', () => {
       this.dispatchEvent(new CustomEvent('hass-more-info', {
         detail: { entityId: this.#entityId }, bubbles: true, composed: true,
@@ -196,12 +259,9 @@ class WcsCameraGrid extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: 'open' });
-    const stylesheet = document.createElement('link');
-    stylesheet.rel = 'stylesheet';
-    stylesheet.href = dashboardStyles.href;
     this.grid = document.createElement('div');
     this.grid.className = 'camera-grid';
-    this.shadowRoot.append(stylesheet, this.grid);
+    this.shadowRoot.append(createStyles(), this.grid);
   }
 
   setConfig(config) {

@@ -4,8 +4,8 @@ A Home Assistant dashboard by **We Create Software**. The package is **WCS Home 
 
 ## Install the test release
 
-1. Download the GitLab test release archive and extract it. Copy `wcs-home-security.js` and `wcs-home-security.css` into the same `/config/www/wcs-home-security/` directory. Restart Home Assistant if you just created `www` for the first time.
-2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.4.3` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
+1. Download the GitLab test release archive and extract it. Copy `wcs-home-security.js` into the `/config/www/wcs-home-security/` directory. Restart Home Assistant if you just created `www` for the first time.
+2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.5.1` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
 3. Refresh the browser. Go to **Settings → Dashboards → Add dashboard** and select **WCS Home Security** under **Community dashboards**. The suggested title is **Security Monitor**, with a shield-and-house icon. You can override both in the creation form. For an existing installation, edit its title and icon under **Settings → Dashboards**.
 
 A fresh dashboard needs no copy or paste. The strategy has built-in defaults for every section. To change a section, add `sections` to the strategy config and set only the keys you want. If the picker is unavailable, create a blank dashboard and paste `dashboard.yaml` into its Raw configuration editor.
@@ -105,7 +105,7 @@ The preview dashboard shows your local changes before a release. It uses its own
    npm run sync:preview -- --ssh <host>
    ```
 
-   The sync copies four files to `/config/www/wcs-home-security-preview/` on the Home Assistant host. It stops with an error and makes no changes when no dashboard with the URL `home-security-preview` exists.
+   The sync copies three files to `/config/www/wcs-home-security-preview/` on the Home Assistant host. It stops with an error and makes no changes when no dashboard with the URL `home-security-preview` exists.
 3. Add the resource `/local/wcs-home-security-preview/preview.js` as a **JavaScript module** under **Settings → Dashboards → ⋮ → Resources**.
 4. Open the dashboard and set its Raw configuration editor to:
 
@@ -120,10 +120,10 @@ The sync script is not part of the release. It needs Node.js, `ssh` and `tar`. P
 
 ## Compare builds and share feedback
 
-Keep the stock Security dashboard and add **Security Monitor** alongside it. For another test release, replace both resource files and change the JavaScript resource's version query to the release version. Refresh the browser. Report feedback in GitLab Issues with your Home Assistant version, dashboard release, and expected behavior. Redact private details from screenshots. Code suggestions can go through a GitLab merge request.
+Keep the stock Security dashboard and add **Security Monitor** alongside it. For another test release, replace the resource file and change its version query to the release version. Refresh the browser. Report feedback in GitLab Issues with your Home Assistant version, dashboard release, and expected behavior. Redact private details from screenshots. Code suggestions can go through a GitLab merge request.
 
 ## Source files
 
-- `wcs-home-security.js` generates the dashboard and supplies its camera grid card.
-- `wcs-home-security.css` controls the camera layout and exposes `--wcs-camera-gap` and `--wcs-camera-radius` for themes.
+- `wcs-home-security.js` generates the dashboard, supplies its cards, and includes the styles. Install this one file.
+- The styles use `--wcs-camera-gap` and `--wcs-camera-radius` for themes.
 - `dashboard.yaml` is the optional dashboard setup for the raw YAML editor.
