@@ -49,6 +49,6 @@
 }
 
 .door-tile-status { color: var(--secondary-text-color); }
-.door-tile-status[data-tone='closed'] { color: var(--wcs-door-closed-color, var(--success-color, #2e7d32)); }
-.door-tile-status[data-tone='open'] { color: var(--wcs-door-open-color, var(--error-color, #c62828)); }
-.door-tile-status[data-tone='moving'] { color: var(--wcs-door-moving-color, var(--warning-color, #9c5b00)); }
+.door-tile ha-state-icon[data-tone='closed'] { color: var(--wcs-door-closed-color, var(--success-color, #2e7d32)); }
+.door-tile ha-state-icon[data-tone='open'] { color: var(--wcs-door-open-color, var(--error-color, #c62828)); }
+.door-tile ha-state-icon[data-tone='moving'] { color: var(--wcs-door-moving-color, var(--warning-color, #9c5b00)); }

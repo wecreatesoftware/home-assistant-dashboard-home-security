@@ -63,7 +63,7 @@ class WcsDoorTile extends HTMLElement {
     const [fallback, tone] = doorStatus.get(entity?.state) ?? ['Unknown', 'neutral'];
     this.name.textContent = entity?.attributes.friendly_name || this.#entityId;
     this.status.textContent = entity ? this.#hass.formatEntityState?.(entity) || fallback : fallback;
-    this.status.dataset.tone = tone;
+    this.icon.dataset.tone = tone;
     this.icon.hass = this.#hass;
     this.icon.stateObj = entity;
   }
