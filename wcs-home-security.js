@@ -96,7 +96,7 @@ class WcsHomeSecurityStrategy extends HTMLElement {
       if ((reportsDoor || operatesDoor) && !labels.includes('wcs_home_security_doors_hide')) {
         doors.push({
           type: 'tile', entity: id, grid_options: { columns: 6 },
-          tap_action: { action: 'none' }, icon_tap_action: { action: 'none' },
+          tap_action: { action: 'more-info' }, icon_tap_action: { action: 'more-info' },
         });
       }
       if (id.startsWith('lock.') && !labels.includes('wcs_home_security_locks_hide')) {

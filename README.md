@@ -5,7 +5,7 @@ A Home Assistant dashboard by **We Create Software**. The package is **WCS Home 
 ## Install the test release
 
 1. Download the GitLab test release archive and extract it. Copy `wcs-home-security.js` and `wcs-home-security.css` into the same `/config/www/wcs-home-security/` directory. Restart Home Assistant if you just created `www` for the first time.
-2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.4.0` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
+2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.4.1` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
 3. Refresh the browser. Go to **Settings → Dashboards → Add dashboard** and select **WCS Home Security** under **Community dashboards**. The suggested title is **Security Monitor**, with a shield-and-house icon. You can override both in the creation form. If the picker is unavailable, create a blank dashboard and paste `dashboard.yaml` into its Raw configuration editor. For an existing installation, edit its title and icon under **Settings → Dashboards**.
 
 Open or reload the dashboard after adding or removing devices. It discovers entities again without requiring labels or device names. If an integration exposes multiple visible feeds per camera, each eligible feed gets a preview.
@@ -22,7 +22,7 @@ WCS dashboards use `wcs-<dashboard-slug>-<section-slug>-<action>`. `hide` is the
 | `wcs-home-security-cameras-hide` | `wcs_home_security_cameras_hide` |
 | `wcs-home-security-doors-hide` | `wcs_home_security_doors_hide` |
 
-**Doors & Garage** shows status-only tiles for Home Assistant binary sensors with device class `door`, `garage_door`, or `opening`, and covers with class `door` or `garage`. If a door exposes both a cover and a contact sensor, label either entity to hide the duplicate. By default, empty sections stay visible and show a short message.
+**Doors & Garage** shows status tiles for Home Assistant binary sensors with device class `door`, `garage_door`, or `opening`, and covers with class `door` or `garage`. Tap a tile or its icon to open Home Assistant's entity details. As an administrator, use the settings gear there to add labels. If a door exposes both a cover and a contact sensor, label either entity to hide the duplicate. By default, empty sections stay visible and show a short message.
 
 ## Hide entire sections
 
