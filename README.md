@@ -5,7 +5,7 @@ A Home Assistant dashboard by **We Create Software**. The package is **WCS Home 
 ## Install the test release
 
 1. Download the GitLab test release archive and extract it. Copy `wcs-home-security.js` and `wcs-home-security.css` into the same `/config/www/wcs-home-security/` directory. Restart Home Assistant if you just created `www` for the first time.
-2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.2.0` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
+2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.3.0` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
 3. Refresh the browser. Go to **Settings → Dashboards → Add dashboard** and select **WCS Home Security** under **Community dashboards**. The suggested title is **Security Monitor**, with a shield-and-house icon. You can override both in the creation form. If the picker is unavailable, create a blank dashboard and paste `dashboard.yaml` into its Raw configuration editor. For an existing installation, edit its title and icon under **Settings → Dashboards**.
 
 Open or reload the dashboard after adding or removing devices. It discovers entities again without requiring labels or device names. If an integration exposes multiple visible feeds per camera, each eligible feed gets a preview.
@@ -20,6 +20,21 @@ WCS dashboards use `wcs-<dashboard-slug>-<section-slug>-<action>`. `hide` is the
 | --- | --- |
 | `wcs-home-security-locks-hide` | `wcs_home_security_locks_hide` |
 | `wcs-home-security-cameras-hide` | `wcs_home_security_cameras_hide` |
+| `wcs-home-security-doors-hide` | `wcs_home_security_doors_hide` |
+
+**Doors & Garage** shows status-only tiles for Home Assistant binary sensors with device class `door`, `garage_door`, or `opening`, and covers with class `door` or `garage`. If a door exposes both a cover and a contact sensor, label either entity to hide the duplicate. Empty sections stay visible and show a short message.
+
+## Hide entire sections
+
+In the strategy editor, list the sections you want to hide under `hide_sections`, next to `type`. The available keys are `automations`, `locks`, `doors`, and `cameras`.
+
+```yaml
+type: custom:wcs-home-security
+hide_sections:
+  - locks
+```
+
+In the full dashboard YAML editor, put those same keys under `strategy:`. This only changes this dashboard. Remove a key to show its section again.
 
 ## Automation shortcuts
 
