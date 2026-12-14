@@ -9,6 +9,16 @@
   --ha-card-border-radius: var(--wcs-camera-radius, 16px);
 }
 
+.status-tile { cursor: pointer; }
+
+.status-tile ha-tile-badge {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-end: 3px;
+  inline-size: 16px;
+  block-size: 16px;
+}
+
 .door-tile {
   box-sizing: border-box;
   display: flex;

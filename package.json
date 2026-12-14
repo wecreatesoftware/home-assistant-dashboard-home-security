@@ -1,0 +1,8 @@
+{
+  "name": "wcs-home-security",
+  "private": true,
+  "scripts": {
+    "sync:readme": "node scripts/sync-readme.mjs",
+    "sync:preview": "node scripts/sync-preview.mjs"
+  }
+}
