@@ -2,11 +2,28 @@
 
 A Home Assistant dashboard by **We Create Software**. The package is **WCS Home Security** and the dashboard is displayed as **Security Monitor**. Lock tiles are grouped by floor. A lock tile shows an orange alert badge when the lock is unavailable, and a red alert badge when its state is unknown. Set `--wcs-status-unknown-color` on the dashboard to change the red. Camera previews use Home Assistant Picture Entity cards in a responsive grid. The dashboard discovers entities by the `lock.` and `camera.` domains and skips hidden, configuration, and diagnostic entities.
 
-## Install the test release
+## Install with HACS
 
-1. Download the GitLab test release archive and extract it. Copy `wcs-home-security.js` into the `/config/www/wcs-home-security/` directory. Restart Home Assistant if you just created `www` for the first time.
+1. Open **HACS** and search for **WCS Home Security**.
+2. Select it and click **Download**. The latest release is `v0.5.1`.
+3. If the search finds nothing, add the repository first: in **HACS**, open **⋮ → Custom repositories**, add `https://github.com/wecreatesoftware/home-assistant-dashboard-home-security` with the type **Dashboard**. Then repeat step 2.
+4. Reload the browser. HACS installs `/local/community/home-assistant-dashboard-home-security/wcs-home-security.js` and adds it as a resource. If **Settings → Dashboards → ⋮ → Resources** has no WCS entry, add `/local/community/home-assistant-dashboard-home-security/wcs-home-security.js?v=0.5.1` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
+5. Go to **Settings → Dashboards → Add dashboard** and select **WCS Home Security** under **Community dashboards**. The suggested title is **Security Monitor**, with a shield-and-house icon. You can override both in the creation form.
+
+## Update with HACS
+
+1. In **HACS**, open **WCS Home Security** and click **Update**.
+2. Refresh the browser. Press Ctrl+F5 if the old version still shows.
+3. Reload the dashboard after you add or remove devices.
+
+## Manual install (fallback)
+
+Use this when HACS is not available.
+
+1. Download `wcs-home-security.js` from the release you want (GitHub, or the GitLab test archive) and copy it into `/config/www/wcs-home-security/`. Restart Home Assistant if you just created `www` for the first time.
 2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.5.1` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
-3. Refresh the browser. Go to **Settings → Dashboards → Add dashboard** and select **WCS Home Security** under **Community dashboards**. The suggested title is **Security Monitor**, with a shield-and-house icon. You can override both in the creation form. For an existing installation, edit its title and icon under **Settings → Dashboards**.
+3. Refresh the browser. Go to **Settings → Dashboards → Add dashboard** and select **WCS Home Security** under **Community dashboards**. The suggested title is **Security Monitor**, with a shield-and-house icon. You can override both in the creation form.
+4. To update, copy the new `wcs-home-security.js` over the old file, then refresh the browser. For an existing installation, edit its title and icon under **Settings → Dashboards**.
 
 A fresh dashboard needs no copy or paste. The strategy has built-in defaults for every section. To change a section, add `sections` to the strategy config and set only the keys you want. If the picker is unavailable, create a blank dashboard and paste `dashboard.yaml` into its Raw configuration editor.
 
