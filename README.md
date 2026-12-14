@@ -20,7 +20,7 @@ A Home Assistant dashboard by **We Create Software**. The package is **WCS Home 
 
 Use this when HACS is not available.
 
-1. Download `wcs-home-security.js` from the release you want (GitHub, or the GitLab test archive) and copy it into `/config/www/wcs-home-security/`. Restart Home Assistant if you just created `www` for the first time.
+1. Download `wcs-home-security.js` from the [releases page](https://github.com/wecreatesoftware/home-assistant-dashboard-home-security/releases) and copy it into `/config/www/wcs-home-security/`. Restart Home Assistant if you just created `www` for the first time.
 2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.5.1` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
 3. Refresh the browser. Go to **Settings → Dashboards → Add dashboard** and select **WCS Home Security** under **Community dashboards**. The suggested title is **Security Monitor**, with a shield-and-house icon. You can override both in the creation form.
 4. To update, copy the new `wcs-home-security.js` over the old file, then refresh the browser. For an existing installation, edit its title and icon under **Settings → Dashboards**.
@@ -137,7 +137,7 @@ The sync script is not part of the release. It needs Node.js, `ssh` and `tar`. P
 
 ## Compare builds and share feedback
 
-Keep the stock Security dashboard and add **Security Monitor** alongside it. For another test release, replace the resource file and change its version query to the release version. Refresh the browser. Report feedback in GitLab Issues with your Home Assistant version, dashboard release, and expected behavior. Redact private details from screenshots. Code suggestions can go through a GitLab merge request.
+Keep the stock Security dashboard and add **Security Monitor** alongside it. For another test release, replace the resource file and change its version query to the release version. Refresh the browser. Report feedback in [GitHub Issues](https://github.com/wecreatesoftware/home-assistant-dashboard-home-security/issues) with your Home Assistant version, dashboard release, and expected behavior. Redact private details from screenshots. Code suggestions can go through a GitHub pull request.
 
 ## Source files
 
