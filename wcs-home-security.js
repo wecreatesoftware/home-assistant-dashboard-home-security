@@ -60,6 +60,7 @@ class WcsHomeSecurityStrategy extends HTMLElement {
   }
 
   static async generate(_config, hass) {
+    const automations = [];
     const locksByFloor = new Map();
     const cameras = [];
     const name = (id) => hass.states[id].attributes.friendly_name || id;
@@ -70,6 +71,17 @@ class WcsHomeSecurityStrategy extends HTMLElement {
       if (entity?.hidden || entity?.entity_category) continue;
       const labels = entity?.labels ?? [];
 
+      if (id.startsWith('automation.') && labels.includes('wcs_home_security_automations_show')) {
+        const runAction = {
+          action: 'perform-action', perform_action: 'automation.trigger',
+          target: { entity_id: id }, data: { skip_condition: false },
+          confirmation: { text: `Run ${name(id)}?`, confirm_text: 'Run' },
+        };
+        automations.push({
+          type: 'tile', entity: id, icon: 'mdi:play', hide_state: true,
+          tap_action: runAction, icon_tap_action: runAction, grid_options: { columns: 6 },
+        });
+      }
       if (id.startsWith('camera.') && !labels.includes('wcs_home_security_cameras_hide')) {
         cameras.push(id);
       }
@@ -95,6 +107,7 @@ class WcsHomeSecurityStrategy extends HTMLElement {
     return { views: [{
       title: 'Security Monitor', path: 'overview', type: 'sections', max_columns: 4,
       sections: [
+        this.section('Automations', automations, 'Add the `wcs-home-security-automations-show` label to an automation to show it here.'),
         this.section('Locks', locks, 'No locks found.'),
         this.section('Cameras', cameras.length ? [{ type: 'custom:wcs-camera-grid', entities: cameras }] : [], 'No cameras found.'),
       ],
@@ -117,5 +130,5 @@ customElements.define('ll-strategy-dashboard-wcs-home-security', WcsHomeSecurity
 window.customStrategies ??= [];
 window.customStrategies.push({
   type: 'wcs-home-security', strategyType: 'dashboard', name: 'WCS Home Security',
-  description: 'Discover locks and camera previews automatically.',
+  description: 'Discover locks and camera previews automatically and pin automation shortcuts.',
 });
