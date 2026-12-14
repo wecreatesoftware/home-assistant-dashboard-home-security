@@ -55,6 +55,10 @@ class WcsCameraGrid extends HTMLElement {
 class WcsHomeSecurityStrategy extends HTMLElement {
   static registryDependencies = ['entities', 'devices', 'areas', 'floors'];
 
+  static getCreateSuggestions() {
+    return { title: 'Security Monitor', icon: 'mdi:shield-home' };
+  }
+
   static async generate(_config, hass) {
     const locksByFloor = new Map();
     const cameras = [];
@@ -112,6 +116,6 @@ customElements.define('wcs-camera-grid', WcsCameraGrid);
 customElements.define('ll-strategy-dashboard-wcs-home-security', WcsHomeSecurityStrategy);
 window.customStrategies ??= [];
 window.customStrategies.push({
-  type: 'wcs-home-security', strategyType: 'dashboard', name: 'Security Monitor',
+  type: 'wcs-home-security', strategyType: 'dashboard', name: 'WCS Home Security',
   description: 'Discover locks and camera previews automatically.',
 });

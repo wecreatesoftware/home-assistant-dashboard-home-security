@@ -5,8 +5,8 @@ A Home Assistant dashboard by **We Create Software**. The package is **WCS Home 
 ## Install the test release
 
 1. Download the GitLab test release archive and extract it. Copy `wcs-home-security.js` and `wcs-home-security.css` into the same `/config/www/wcs-home-security/` directory. Restart Home Assistant if you just created `www` for the first time.
-2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.1.2` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
-3. Refresh the browser. Go to **Settings → Dashboards → Add dashboard** and select **Security Monitor** under **Community dashboards**. Use **Security Monitor** as the dashboard title. If the picker is unavailable, create a blank dashboard with that title and paste `dashboard.yaml` into its Raw configuration editor. For an existing installation, edit its title under **Settings → Dashboards** to update the sidebar entry.
+2. As a Home Assistant administrator, open **Settings → Dashboards → ⋮ → Resources** and add `/local/wcs-home-security/wcs-home-security.js?v=0.1.3` as a **JavaScript module**. Enable **Advanced Mode** in your profile if Resources is missing.
+3. Refresh the browser. Go to **Settings → Dashboards → Add dashboard** and select **WCS Home Security** under **Community dashboards**. The suggested title is **Security Monitor**, with a shield-and-house icon. You can override both in the creation form. If the picker is unavailable, create a blank dashboard and paste `dashboard.yaml` into its Raw configuration editor. For an existing installation, edit its title and icon under **Settings → Dashboards**.
 
 Open or reload the dashboard after adding or removing devices. It discovers entities again without requiring labels or device names. If an integration exposes multiple visible feeds per camera, each eligible feed gets a preview.
 
